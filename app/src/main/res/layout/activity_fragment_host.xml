@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/caller_bg_canvas"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/hostToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/callapp_card_bg"
+        app:navigationIcon="@drawable/ic_arrow_back_24"
+        app:navigationIconTint="@color/callapp_dark_slate"
+        app:titleTextColor="@color/callapp_dark_slate" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/callapp_divider" />
+
+    <FrameLayout
+        android:id="@+id/hostFragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Bottom Banner Ad for info/settings host screens (banner_all) -->
+    <FrameLayout
+        android:id="@+id/frAdsBannerAll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/callapp_card_bg"
+        android:visibility="gone" />
+
+</LinearLayout>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand & Accent Tokens (Dark Mode) -->
+    <color name="callapp_primary_blue">#4DB6FF</color>
+    <color name="callapp_primary_dark">#0376BD</color>
+    <color name="callapp_primary_soft">#0F2D42</color>
+    <color name="callapp_accent_sky">#38BDF8</color>
+    <color name="caller_on_brand">#0B1218</color>
+
+    <!-- Incoming Call Gradients (Dark Mode) -->
+    <color name="incoming_gradient_top_light">#0A253B</color>
+    <color name="incoming_gradient_middle">#0F1B26</color>
+    <color name="incoming_gradient_bottom">#0B1218</color>
+
+    <color name="incoming_gradient_top_spam">#7F1D1D</color>
+    <color name="incoming_gradient_middle_spam">#991B1B</color>
+    <color name="incoming_gradient_bottom_spam">#450A0A</color>
+
+    <!-- Semantic Status Tokens (Dark Mode) -->
+    <color name="callapp_spam_red">#F87171</color>
+    <color name="callapp_spam_soft">#3B1512</color>
+    <color name="callapp_spam_border">#7F1D1D</color>
+    <color name="callapp_block_red">#EF4444</color>
+
+    <color name="callapp_safe_green">#34D399</color>
+    <color name="callapp_safe_soft">#0D2E20</color>
+
+    <color name="caller_warn_amber">#FBBF24</color>
+    <color name="caller_warn_soft">#38280D</color>
+
+    <!-- Surface & Neutrals (Dark Mode) -->
+    <color name="caller_bg_canvas">#0B1218</color>
+    <color name="callapp_surface_light">#0B1218</color>
+    <color name="callapp_card_bg">#131F29</color>
+    <color name="caller_bg_elevated">#1A2936</color>
+    <color name="callapp_divider">#223240</color>
+    <color name="callapp_grey_light">#334155</color>
+    <color name="callapp_dark_slate">#F1F5F9</color>
+    <color name="callapp_muted_text">#94A3B8</color>
+    <color name="caller_header_bg">#0F2537</color>
+    <color name="caller_dial_key_bg">#1B2A38</color>
+</resources>

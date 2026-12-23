@@ -1,0 +1,560 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/inCallRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_incall_gradient"
+    android:padding="20dp">
+
+    <!-- Top-right Caller Shield icon matching incoming_call_layout.xml -->
+    <ImageView
+        android:id="@+id/callAppTopIcon"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="16dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/ic_caller_shield"
+        app:tint="@color/callapp_primary_blue"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvCallStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFeatureSettings="tnum"
+        android:text="@string/call_type_incoming"
+        android:textColor="@color/callapp_primary_dark"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvSimBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bg_status_pill"
+        android:paddingStart="10dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="3dp"
+        android:text=""
+        android:textColor="@color/callapp_primary_blue"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/callAppTopIcon"
+        app:layout_constraintEnd_toStartOf="@id/callAppTopIcon"
+        app:layout_constraintTop_toTopOf="@id/callAppTopIcon" />
+
+    <!-- Large Avatar Container -->
+    <FrameLayout
+        android:id="@+id/inCallAvatarContainer"
+        android:layout_width="112dp"
+        android:layout_height="112dp"
+        android:layout_marginTop="34dp"
+        android:background="@drawable/bg_callapp_avatar_ring"
+        android:padding="3dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvCallStatus">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:src="@drawable/profile_pic_default" />
+
+        <TextView
+            android:id="@+id/tvInCallAvatar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_circle_avatar"
+            android:gravity="center"
+            android:text=""
+            android:textColor="@color/white"
+            android:textSize="42sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvInCallName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="22dp"
+        android:layout_marginEnd="20dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="2"
+        android:text=""
+        android:textColor="@color/callapp_dark_slate"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/inCallAvatarContainer" />
+
+    <TextView
+        android:id="@+id/tvInCallNumber"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:fontFeatureSettings="tnum"
+        android:text=""
+        android:textColor="@color/callapp_muted_text"
+        android:textSize="18sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvInCallName" />
+
+    <TextView
+        android:id="@+id/tvInCallBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_callapp_spam_pill"
+        android:paddingStart="16dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="6dp"
+        android:text=""
+        android:textColor="@color/callapp_primary_blue"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvInCallNumber" />
+
+    <!-- CallApp Spam Indication Row (matching indication_for_spam_layout.xml) -->
+    <LinearLayout
+        android:id="@+id/spamIndicationRow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvInCallBadge">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_indication_for_spam" />
+
+        <TextView
+            android:id="@+id/tvSpamIndication"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/incall_spam_indication"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Optional DTMF Keypad during Active Call -->
+    <GridLayout
+        android:id="@+id/dtmfKeypad"
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
+        android:columnCount="3"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/activeControlsRow"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/spamIndicationRow">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/key1"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="72dp"
+            android:layout_height="46dp"
+            android:layout_margin="4dp"
+            android:text="1" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/key2"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="72dp"
+            android:layout_height="46dp"
+            android:layout_margin="4dp"
+            android:text="2" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/key3"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="72dp"
+            android:layout_height="46dp"
+            android:layout_margin="4dp"
+            android:text="3" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/key4"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="72dp"
+            android:layout_height="46dp"
+            android:layout_margin="4dp"
+            android:text="4" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/key5"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="72dp"
+            android:layout_height="46dp"
+            android:layout_margin="4dp"
+            android:text="5" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/key6"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="72dp"
+            android:layout_height="46dp"
+            android:layout_margin="4dp"
+            android:text="6" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/key7"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="72dp"
+            android:layout_height="46dp"
+            android:layout_margin="4dp"
+            android:text="7" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/key8"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="72dp"
+            android:layout_height="46dp"
+            android:layout_margin="4dp"
+            android:text="8" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/key9"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="72dp"
+            android:layout_height="46dp"
+            android:layout_margin="4dp"
+            android:text="9" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/keyStar"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="72dp"
+            android:layout_height="46dp"
+            android:layout_margin="4dp"
+            android:text="*" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/key0"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="72dp"
+            android:layout_height="46dp"
+            android:layout_margin="4dp"
+            android:text="0" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/keyHash"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="72dp"
+            android:layout_height="46dp"
+            android:layout_margin="4dp"
+            android:text="#" />
+    </GridLayout>
+
+    <TextView
+        android:id="@+id/tvSecondaryCallBanner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_status_pill"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingStart="14dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="6dp"
+        android:text=""
+        android:textColor="@color/callapp_primary_dark"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/activeControlsRow"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Active Call Controls (CallApp In-Call Icon Buttons) -->
+    <LinearLayout
+        android:id="@+id/activeControlsRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/bottomCallActionsContainer">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:id="@+id/btnMute"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_callapp_circle_action"
+                android:contentDescription="@string/incall_mute"
+                android:padding="13dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_incall_mic" />
+
+            <TextView
+                android:id="@+id/tvMuteLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/incall_mute"
+                android:textColor="@color/callapp_dark_slate"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:id="@+id/btnSpeaker"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_callapp_circle_action"
+                android:contentDescription="@string/incall_speaker"
+                android:padding="13dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_incall_speaker" />
+
+            <TextView
+                android:id="@+id/tvSpeakerLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/incall_speaker"
+                android:textColor="@color/callapp_dark_slate"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:id="@+id/btnHold"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_callapp_circle_action"
+                android:contentDescription="@string/incall_hold"
+                android:padding="14dp"
+                android:scaleType="fitCenter"
+                android:src="@android:drawable/ic_media_pause"
+                app:tint="@color/callapp_dark_slate" />
+
+            <TextView
+                android:id="@+id/tvHoldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/incall_hold"
+                android:textColor="@color/callapp_dark_slate"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:id="@+id/btnKeypad"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_callapp_circle_action"
+                android:contentDescription="@string/incall_keypad"
+                android:padding="13dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_incall_kaypad" />
+
+            <TextView
+                android:id="@+id/tvKeypadLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/incall_keypad"
+                android:textColor="@color/callapp_dark_slate"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/swapContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageButton
+                android:id="@+id/btnSwapCalls"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_callapp_circle_action"
+                android:contentDescription="@string/incall_swap"
+                android:padding="13dp"
+                android:scaleType="fitCenter"
+                android:src="@android:drawable/ic_menu_revert"
+                app:tint="@color/callapp_primary_blue" />
+
+            <TextView
+                android:id="@+id/tvSwapLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/incall_swap"
+                android:textColor="@color/callapp_dark_slate"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Bottom Ringing / End Call Actions (matching CallApp Decline / SMS / Answer) -->
+    <FrameLayout
+        android:id="@+id/bottomCallActionsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="18dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- Ringing Row: Decline | Quick SMS | Answer -->
+        <LinearLayout
+            android:id="@+id/ringingActionsRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageButton
+                    android:id="@+id/btnRejectCall"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/incall_decline"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_overlays_action_btn_decline_light" />
+
+                <TextView
+                    android:id="@+id/tvRejectLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/incall_decline"
+                    android:textColor="@color/callapp_dark_slate"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageButton
+                    android:id="@+id/btnRejectWithSms"
+                    android:layout_width="58dp"
+                    android:layout_height="58dp"
+                    android:background="@drawable/bg_callapp_circle_action"
+                    android:contentDescription="@string/incall_send_sms"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/text_message_blue" />
+
+                <TextView
+                    android:id="@+id/tvSmsLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/incall_send_sms"
+                    android:textColor="@color/callapp_dark_slate"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageButton
+                    android:id="@+id/btnAnswerCall"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/incall_answer"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_overlays_action_btn_answer_light" />
+
+                <TextView
+                    android:id="@+id/tvAnswerLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/incall_answer"
+                    android:textColor="@color/callapp_dark_slate"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Active Call End Button -->
+        <LinearLayout
+            android:id="@+id/activeHangupRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageButton
+                android:id="@+id/btnEndActiveCall"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/incall_end"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_incall_end_call" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/incall_end"
+                android:textColor="@color/callapp_dark_slate"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

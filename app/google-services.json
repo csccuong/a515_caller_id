@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "772339014975",
+    "project_id": "a515-caller-id-block-spam",
+    "storage_bucket": "a515-caller-id-block-spam.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:772339014975:android:063e425bc761b2f2a8878a",
+        "android_client_info": {
+          "package_name": "com.numberlocator.callerid.blockspam"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCAQ_d4UBdaV3Tk3f-MaXJYywU9nJzNyXs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

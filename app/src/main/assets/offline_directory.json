@@ -1,0 +1,16 @@
+[
+  { "number": "112", "name": "Emergency Services (112)", "category": "Emergency / Global GSM", "region": "GLOBAL", "isSpam": false },
+  { "number": "911", "name": "Emergency Services (911)", "category": "Emergency", "region": "US", "isSpam": false },
+  { "number": "911", "name": "Emergency Services (911)", "category": "Emergency", "region": "CA", "isSpam": false },
+  { "number": "999", "name": "Emergency Services (999)", "category": "Emergency", "region": "GB", "isSpam": false },
+  { "number": "999", "name": "Emergency Services (999)", "category": "Emergency", "region": "SG", "isSpam": false },
+  { "number": "113", "name": "Cảnh sát phản ứng nhanh (113)", "category": "Khẩn cấp / Công an", "region": "VN", "isSpam": false },
+  { "number": "114", "name": "Cứu hỏa & Cứu nạn (114)", "category": "Khẩn cấp / PCCC", "region": "VN", "isSpam": false },
+  { "number": "115", "name": "Cấp cứu y tế (115)", "category": "Khẩn cấp / Y tế", "region": "VN", "isSpam": false },
+  { "number": "18008098", "name": "Tổng đài CSKH Viettel", "category": "Tổng đài miễn cước", "region": "VN", "isSpam": false },
+  { "number": "18008119", "name": "Tổng đài Internet & Truyền hình Viettel", "category": "Tổng đài miễn cước", "region": "VN", "isSpam": false },
+  { "number": "198", "name": "Tổng đài hỗ trợ Viettel", "category": "Tổng đài CSKH", "region": "VN", "isSpam": false },
+  { "number": "18001091", "name": "Tổng đài CSKH VinaPhone", "category": "Tổng đài miễn cước", "region": "VN", "isSpam": false },
+  { "number": "1556", "name": "Tổng đài CSKH MobiFone", "category": "Tổng đài CSKH", "region": "VN", "isSpam": false },
+  { "number": "1900545481", "name": "Tổng đài CSKH VNPost", "category": "Chuyển phát / Bưu chính", "region": "VN", "isSpam": false }
+]

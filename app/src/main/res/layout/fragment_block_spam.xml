@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/caller_bg_canvas"
+    android:orientation="vertical">
+
+    <!-- CallApp-style Underline TabLayout (matching ref_nav_spam.png) -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/blockSpamTabs"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@color/callapp_card_bg"
+        app:tabGravity="fill"
+        app:tabIndicatorColor="@color/callapp_primary_blue"
+        app:tabIndicatorHeight="2.5dp"
+        app:tabInlineLabel="true"
+        app:tabMode="fixed"
+        app:tabSelectedTextColor="@color/callapp_primary_blue"
+        app:tabTextColor="@color/callapp_muted_text" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/callapp_divider" />
+
+    <!-- Fixed Call Screening Status + Native Banner (native_all) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="16dp">
+
+        <!-- Active Protection Summary Banner -->
+        <LinearLayout
+            android:id="@+id/bannerProtectionActive"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_rounded_card"
+            android:backgroundTint="@color/callapp_safe_soft"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="10dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_caller_shield"
+                app:tint="@color/callapp_safe_green" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/block_banner_active_title"
+                    android:textColor="@color/callapp_safe_green"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/block_banner_active_desc"
+                    android:textColor="@color/callapp_muted_text"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Role Warning Banner when Call Screening is not active -->
+        <LinearLayout
+            android:id="@+id/screeningRoleWarningCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_rounded_card"
+            android:backgroundTint="@color/callapp_spam_soft"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/block_banner_warning_title"
+                    android:textColor="@color/callapp_spam_red"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/block_banner_warning_desc"
+                    android:textColor="@color/callapp_muted_text"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEnableScreeningFromTab"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/action_enable_now"
+                app:cornerRadius="12dp" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/frAdsNativeAll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="40dp">
+
+        <!-- Segment 1: Smart Toggles -->
+        <LinearLayout
+            android:id="@+id/cardBlockSmartFilters"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_rounded_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_blocked_callman" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/block_smart_title"
+                    android:textColor="@color/callapp_dark_slate"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/swAutoBlockSpam"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="" />
+
+            <TextView
+                android:id="@+id/tvSpamThresholdLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFeatureSettings="tnum"
+                android:text=""
+                android:textColor="@color/callapp_muted_text"
+                android:textSize="12sp" />
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/sliderSpamThreshold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:stepSize="5.0"
+                android:value="60.0"
+                android:valueFrom="40.0"
+                android:valueTo="95.0" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/swBlockSilenceOnly"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/block_sw_silence" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/swHeuristicSpam"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/block_sw_heuristic" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/swBlockStirShaken"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/block_sw_stir_shaken" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/swAutoBlockVoip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/block_sw_voip" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/swBlockPrivate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/block_sw_private" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/swBlockInternational"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/block_sw_international" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/swBlockNonContacts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/block_sw_non_contacts" />
+
+            <TextView
+                android:id="@+id/tvCommunityDbStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_search_pill"
+                android:paddingStart="12dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp"
+                android:text="@string/block_db_loading"
+                android:textColor="@color/callapp_muted_text"
+                android:textSize="11.5sp" />
+        </LinearLayout>
+
+        <!-- Segment 2: Add Block Number / Pattern Rule -->
+        <LinearLayout
+            android:id="@+id/cardBlockRuleEditor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_rounded_card"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/block_rule_title"
+                android:textColor="@color/callapp_dark_slate"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvRuleRegionHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/block_rule_region_hint_default"
+                android:textColor="@color/callapp_muted_text"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etBlockInput"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_search_pill"
+                android:fontFeatureSettings="tnum"
+                android:hint="@string/block_rule_input_hint"
+                android:inputType="text"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="@color/callapp_dark_slate"
+                android:textColorHint="@color/callapp_muted_text"
+                android:textSize="13sp" />
+
+            <Spinner
+                android:id="@+id/spRuleType"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAddBlockedNumber"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="@string/block_btn_add_number"
+                    android:textSize="12sp"
+                    app:cornerRadius="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAddBlockRule"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:text="@string/block_btn_add_rule"
+                    android:textSize="12sp"
+                    app:cornerRadius="12dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Segment 3: Blocked List & Spam Entries -->
+        <LinearLayout
+            android:id="@+id/cardBlockedEntriesSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/block_list_title"
+                android:textColor="@color/callapp_dark_slate"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/tvBlockedEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="24dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:alpha="0.3"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_caller_shield"
+                    app:tint="@color/callapp_primary_blue" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="@string/block_list_empty"
+                    android:textColor="@color/callapp_primary_blue"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvBlockedEntries"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+        </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
